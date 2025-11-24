@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Manage Concerns</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+</head><body class="bg-light">
+<div class="container py-4">
+    <h2>Manage Concerns</h2>
+    <table id="table" class="table table-striped mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th><th>Title</th><th>Submitted By</th><th>Status</th><th>Date Submitted</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+$('#table').DataTable({
+    ajax: '../../api/crud/concerns.php',
+    columns: [
+        { data: 'concern_id' },
+        { data: 'title' },
+        { data: 'username', defaultContent: 'Anonymous' },
+        { data: 'status', render: s => `<span class="badge bg-${s==='resolved'?'success':s==='in-progress'?'warning':'secondary'}">${s}</span>` },
+        { data: 'submitted_at', render: d => new Date(d).toLocaleString() },
+        { data: null, render: d => `
+            <button class="btn btn-sm btn-info" onclick="view(${d.concern_id})">View</button>
+            <button class="btn btn-sm btn-danger" onclick="del(${d.concern_id})">Delete</button>
+        ` }
+    ]
+});
+
+function del(id) {
+    Swal.fire({title:'Delete concern?',icon:'warning',showCancelButton:true}).then(r=>{
+        if(r.isConfirmed){
+            fetch('../../api/crud/concerns.php',{method:'DELETE',body:JSON.stringify({concern_id:id})})
+            .then(()=>location.reload());
+        }
+    });
+}
+function view(id) {
+    // You can create a detailed view modal here
+    alert('View concern ID: ' + id);
+}
+</script>
+</body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><title>Admin Dashboard</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body>
+<div class="container mt-5">
+    <h1>Admin Panel</h1>
+    <div id="stats" class="alert alert-info"></div>
+    <div class="list-group">
+        <div class="list-group">
+        <div class="list-group">
+        <a href="admaintenace/users.html" class="list-group-item">Manage Users</a>
+        <a href="admaintenace/residents.html" class="list-group-item">Manage Residents</a>
+        <a href="admaintenace/roles.html" class="list-group-item">Manage Roles</a>
+        <a href="admaintenace/officials.html" class="list-group-item">Manage Officials</a>
+        <a href="admaintenace/concerns.html" class="list-group-item">Manage Concerns</a>
+        <a href="admaintenace/events.html" class="list-group-item">Manage Events</a>
+        <a href="admaintenace/blogs.html" class="list-group-item">Manage Blogs</a>
+        <a href="admaintenace/tasks.html" class="list-group-item">Manage Tasks</a>
+</div>
+</div>
+    </div>
+    <a href="../login.html" onclick="fetch('../api/logout.php');" class="btn btn-danger mt-3">Logout</a>
+</div>
+<script>
+fetch('../api/check-auth.php').then(r => r.json()).then(d => { if (d.role !== 'Admin') location.href = '../login.html'; });
+fetch('../api/admin-stats.php').then(r => r.json()).then(d => {
+    document.getElementById('stats').innerHTML = `Users: ${d.users} | Residents: ${d.residents} | Concerns: ${d.concerns}`;
+});
+</script>
+</body></html>
