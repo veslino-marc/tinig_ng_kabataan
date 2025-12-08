@@ -21,7 +21,10 @@ if ($stmt->rowCount() > 0) {
 }
 
 // Role
-$roleMap = ['Citizen' => 'A person who lives in the community', 'SK Kagawad' => 'An elected youth council member', 'Chairman' => 'The leader responsible for overseeing barangay operations'];
+$roleMap = [
+    'Citizen' => 'A person who lives in the community',
+    'Not Citizen' => 'A person who lives in another community'
+];
 $roleName = $input['role'];
 $description = $roleMap[$roleName] ?? 'User';
 
