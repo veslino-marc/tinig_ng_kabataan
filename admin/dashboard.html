@@ -1,29 +1,106 @@
 <!DOCTYPE html>
-<html><head><title>Admin Dashboard</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #eaf7ea, #ffffff);
+            font-family: "Poppins", sans-serif;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            margin-top: 60px;
+        }
+
+        .admin-title {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .stats-box {
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #cfe6cf;
+            padding: 20px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .list-group-item {
+            border: none;
+            border-left: 6px solid transparent;
+            padding: 14px 18px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .list-group-item:hover {
+            background-color: #e6f3e6;
+            border-left-color: #2e7d32;
+        }
+
+        .btn-logout {
+            background-color: #c62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+        }
+
+        .btn-logout:hover {
+            background-color: #a61d1d;
+        }
+    </style>
+</head>
+
 <body>
-<div class="container mt-5">
-    <h1>Admin Panel</h1>
-    <div id="stats" class="alert alert-info"></div>
-    <div class="list-group">
-        <div class="list-group">
-        <div class="list-group">
-        <a href="admaintenace/users.html" class="list-group-item">Manage Users</a>
-        <a href="admaintenace/residents.html" class="list-group-item">Manage Residents</a>
-        <a href="admaintenace/roles.html" class="list-group-item">Manage Roles</a>
-        <a href="admaintenace/officials.html" class="list-group-item">Manage Officials</a>
-        <a href="admaintenace/concerns.html" class="list-group-item">Manage Concerns</a>
-        <a href="admaintenace/events.html" class="list-group-item">Manage Events</a>
-        <a href="admaintenace/blogs.html" class="list-group-item">Manage Blogs</a>
-        <a href="admaintenace/tasks.html" class="list-group-item">Manage Tasks</a>
-</div>
-</div>
+    <div class="container dashboard-container">
+
+        <h1 class="admin-title">Admin Panel</h1>
+
+        <div id="stats" class="stats-box">
+            Loading admin stats...
+        </div>
+
+        <div class="list-group shadow-sm">
+            <a href="admaintenace/users.html" class="list-group-item">Manage Users</a>
+            <a href="admaintenace/residents.html" class="list-group-item">Manage Residents</a>
+            <a href="admaintenace/roles.html" class="list-group-item">Manage Roles</a>
+            <a href="admaintenace/officials.html" class="list-group-item">Manage Officials</a>
+            <a href="admaintenace/concerns.html" class="list-group-item">Manage Concerns</a>
+            <a href="admaintenace/events.html" class="list-group-item">Manage Events</a>
+            <a href="admaintenace/blogs.html" class="list-group-item">Manage Blogs</a>
+            <a href="admaintenace/tasks.html" class="list-group-item">Manage Tasks</a>
+        </div>
+
+        <a href="../login.html" onclick="fetch('../api/logout.php');" class="btn btn-logout mt-4">
+            Logout
+        </a>
     </div>
-    <a href="../login.html" onclick="fetch('../api/logout.php');" class="btn btn-danger mt-3">Logout</a>
-</div>
-<script>
-fetch('../api/check-auth.php').then(r => r.json()).then(d => { if (d.role !== 'Admin') location.href = '../login.html'; });
-fetch('../api/admin-stats.php').then(r => r.json()).then(d => {
-    document.getElementById('stats').innerHTML = `Users: ${d.users} | Residents: ${d.residents} | Concerns: ${d.concerns}`;
-});
-</script>
-</body></html>
+
+    <script>
+        // Verify admin role
+        fetch('../api/check-auth.php')
+            .then(r => r.json())
+            .then(d => {
+                if (d.role !== 'Admin') location.href = '../login.html';
+            });
+
+        // Load stats
+        fetch('../api/admin-stats.php')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('stats').innerHTML = `
+                    <p><strong>Total Users:</strong> ${d.users}</p>
+                    <p><strong>Total Residents:</strong> ${d.residents}</p>
+                    <p><strong>Total Concerns:</strong> ${d.concerns}</p>
+                `;
+            });
+    </script>
+</body>
+
+</html>

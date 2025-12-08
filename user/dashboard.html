@@ -4,21 +4,89 @@
 <head>
     <title>User Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Dashboard Theme -->
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #eaf7ea, #ffffff);
+            font-family: "Poppins", sans-serif;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            margin-top: 60px;
+        }
+
+        .welcome-title {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .card {
+            border-radius: 14px;
+            border: 1px solid #cfe6cf;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stats-card {
+            background: #ffffff;
+            padding: 20px;
+        }
+
+        .stats-card p {
+            font-size: 1.1rem;
+            color: #256628;
+            margin: 0;
+        }
+
+        .btn-logout {
+            background-color: #c62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            transition: 0.2s;
+        }
+
+        .btn-logout:hover {
+            background-color: #a61d1d;
+        }
+    </style>
 </head>
 
 <body>
-    <div class="container mt-5">
-        <h1>Welcome, User!</h1>
-        <div id="stats"></div>
-        <a href="../login.html" onclick="fetch('../api/logout.php');" class="btn btn-danger">Logout</a>
+    <div class="container dashboard-container">
+        <h1 class="welcome-title">Welcome, User!</h1>
+
+        <div class="card stats-card mt-3">
+            <h4 class="mb-3" style="color: #2e7d32;">My Dashboard Stats</h4>
+            <div id="stats">
+                <p>Loading stats...</p>
+            </div>
+        </div>
+
+        <a href="../login.html" onclick="fetch('../api/logout.php');" class="btn btn-logout mt-4">
+            Logout
+        </a>
     </div>
+
     <script>
-        fetch('../api/check-auth.php').then(r => r.json()).then(d => {
-            if (!d.authenticated) location.href = '../login.html';
-        });
-        fetch('../api/user-stats.php').then(r => r.json()).then(d => {
-            document.getElementById('stats').innerHTML = `<p>My Concerns: ${d.my_concerns} | Upcoming Events: ${d.upcoming_events}</p>`;
-        });
+        // Check authentication
+        fetch('../api/check-auth.php')
+            .then(r => r.json())
+            .then(d => {
+                if (!d.authenticated) location.href = '../login.html';
+            });
+
+        // Load user stats
+        fetch('../api/user-stats.php')
+            .then(r => r.json())
+            .then(d => {
+                document.getElementById('stats').innerHTML = `
+                    <p><strong>My Concerns:</strong> ${d.my_concerns}</p>
+                    <p><strong>Upcoming Events:</strong> ${d.upcoming_events}</p>
+                `;
+            });
     </script>
 </body>
 
